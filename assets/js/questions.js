@@ -64,11 +64,18 @@
     const vh = sec.clientHeight;
     lastWidth = vw;
 
+    // カードの大きさ（全カード共通）。行の高さ＝カードの高さ＋縦のすき間
     const small = vw < 600;
-    const rowH = small ? 52 : 72;
+    const card = small
+      ? { w: 176, h: 88, fs: 11, pad: '10px', gap: 16 }
+      : { w: 192, h: 96, fs: 12, pad: '12px', gap: 24 };
+    const rowH = card.h + card.gap;
     wall.style.setProperty('--row-h', rowH + 'px');
-    wall.style.setProperty('--chip-fs', small ? '0.8125rem' : '1.05rem');
-    wall.style.setProperty('--chip-gap', small ? '22px' : '40px');
+    wall.style.setProperty('--chip-w', card.w + 'px');
+    wall.style.setProperty('--chip-h', card.h + 'px');
+    wall.style.setProperty('--chip-fs', card.fs + 'px');
+    wall.style.setProperty('--chip-pad', card.pad);
+    wall.style.setProperty('--chip-gap', card.gap + 'px');
 
     const rows = Math.ceil(vh / rowH) + 1;
     const pool = shuffle(questions.map((q, i) => ({ q, i })));
@@ -80,7 +87,7 @@
       row.className = 'qrow' + (r % 2 ? ' is-rev' : '');
       const track = document.createElement('div');
       track.className = 'qtrack';
-      track.style.marginLeft = -Math.round(Math.random() * 180) + 'px';
+      track.style.marginLeft = -Math.round(Math.random() * (card.w + card.gap)) + 'px'; // 行ごとに少しずらす
       row.appendChild(track);
       wall.appendChild(row);
 

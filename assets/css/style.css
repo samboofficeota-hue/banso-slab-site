@@ -166,10 +166,13 @@ strong, b { font-weight: 700; }
 }
 .qrow.is-rev .qtrack { transform: translateX(-50%); }
 .qchip {
-  flex: none; white-space: nowrap;
-  font-size: var(--chip-fs, 1.05rem); font-weight: 700; letter-spacing: .06em;
+  /* カードは全部同じ大きさ。問いは基本2行、長いものだけ3行で収める */
+  flex: none; box-sizing: border-box;
+  width: var(--chip-w, 192px); height: var(--chip-h, 96px); padding: var(--chip-pad, 12px);
+  display: flex; align-items: center; overflow: hidden;
+  white-space: normal; overflow-wrap: anywhere; text-wrap: balance; /* 文節区切りは行が増えるので使わない */
+  font-size: var(--chip-fs, 12px); font-weight: 700; line-height: 1.55; letter-spacing: .02em;
   color: var(--c-contrast); background: #fff;
-  padding: .62em 1.2em .58em;
   box-shadow: 5px 5px 0 var(--c-accent-2);
   opacity: 0; transform: translateY(10px) scale(.96);
   transition: opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1.2), box-shadow .4s, background .4s, color .4s;
