@@ -35,7 +35,8 @@
   --shadow-1-strong: color-mix(in srgb, var(--c-accent-1) 28%, transparent);
   --shadow-2: color-mix(in srgb, var(--c-accent-2) 32%, transparent);
 
-  --ff-jp: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", YuGothic, Meiryo, sans-serif;
+  /* 和文は全端末で Noto Sans JP（Google Fonts）。事業計画の資料と同じ書体 */
+  --ff-jp: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic, Meiryo, sans-serif;
   --ff-en: "Manrope", var(--ff-jp);
 
   --fs-small: 0.875rem;
