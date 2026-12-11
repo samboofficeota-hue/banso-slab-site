@@ -13,24 +13,27 @@
 
 :root {
   --c-base: #ffffff;
-  --c-contrast: #1d2733;   /* 本文・濃紺 */
-  --c-accent-1: #0b3a72;   /* キーカラー：メイン紺（ロゴの文字色）。旧サイトは #1f5f7a */
-  --c-accent-2: #e9a23b;   /* オレンジ */
-  --c-accent-3: #123c4e;
-  --c-accent-4: #5a6573;   /* 補足文字 */
-  --c-accent-5: #f7f5ef;   /* 生成り */
-  --c-mist: #eef4f6;       /* 淡い青 */
-  --c-line: #ddd7c9;
-  --c-num: #b8731a;        /* 番号・VISION ラベル（オレンジの濃い色） */
+  /* 色はすべてエスラボのテーマカラー（docs/palette.md）から。旧サイトのオレンジ・生成りは使わない */
+  --c-contrast: #1a2340;   /* 本文 */
+  --c-deep: #001e60;       /* 濃紺：お問い合わせの帯 */
+  --c-accent-1: #0b3a72;   /* キーカラー：メイン紺（ロゴの文字色） */
+  --c-accent-2: #90c4ec;   /* 水色：図形の補助色。問いカードの影・循環図の輪 */
+  --c-accent-3: #104862;   /* 青緑紺 */
+  --c-accent-4: #5a6690;   /* 注釈 */
+  --c-accent-5: #edf8fe;   /* 淡い青：背景のベタ */
+  --c-mist: var(--c-accent-5);
+  --c-line: #d6e4f2;       /* 罫線 */
+  --c-num: #006ce8;        /* アクセント青：番号・VISION ラベル */
+  --c-gold: #f0b429;       /* 金：差し色。トップの「いま生まれている問い」の点、1か所だけ */
 
-  /* キーカラーから派生する色（キーカラーを変えるときはここも合わせる） */
-  --c-accent-1-tint: color-mix(in srgb, var(--c-accent-1) 10%, #fff); /* キーカラーのごく淡い色：カテゴリのラベル */
-  --c-accent-2-tint: #fdf3e1;   /* オレンジのごく淡い色：アイコンの丸 */
-  --c-accent-2-light: #f4c46f;  /* オレンジの明るい色：循環図 STEP02 */
-  --c-accent-2-dark: #8a6a2e;   /* 循環図の CYCLE OF INQUIRY */
-  --c-ring-sub: #c9d3d6;        /* 循環図の点線 */
-  --c-step-line: #d5dde0;       /* ご提供価値の区切り線 */
-  --c-footer-line: #e4dfd3;     /* ヘッダー下・フッター上の線 */
+  /* 上の色から作る派生色 */
+  --c-accent-1-tint: color-mix(in srgb, var(--c-accent-1) 10%, #fff); /* カテゴリのラベル */
+  --c-accent-2-tint: color-mix(in srgb, var(--c-accent-2) 22%, #fff); /* アイコンの丸 */
+  --c-accent-2-light: var(--c-accent-2);  /* 紺地の上の STEP02 */
+  --c-accent-2-dark: var(--c-accent-3);   /* 循環図の CYCLE OF INQUIRY */
+  --c-ring-sub: var(--c-accent-2);        /* 循環図の点線 */
+  --c-step-line: var(--c-line);           /* ご提供価値の区切り線 */
+  --c-footer-line: var(--c-line);         /* ヘッダー下・フッター上の線 */
   --shadow-1: color-mix(in srgb, var(--c-accent-1) 12%, transparent);
   --shadow-1-strong: color-mix(in srgb, var(--c-accent-1) 28%, transparent);
   --shadow-2: color-mix(in srgb, var(--c-accent-2) 32%, transparent);
@@ -147,7 +150,7 @@ strong, b { font-weight: 700; }
   position: relative; overflow: hidden;
   height: 100vh; height: 100svh; min-height: 560px;
   background-color: var(--c-accent-5);
-  background-image: radial-gradient(rgba(29,39,51,.14) 1px, transparent 1.2px);
+  background-image: radial-gradient(color-mix(in srgb, var(--c-contrast) 14%, transparent) 1px, transparent 1.2px);
   background-size: 14px 14px;
   isolation: isolate;
   margin-top: calc(var(--header-h) * -1); /* ヘッダーの下にもぐりこませ、画面いっぱいに */
@@ -192,7 +195,7 @@ strong, b { font-weight: 700; }
 
 .qtop::after { /* 中央を読みやすくする淡い光 */
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(247,245,239,.92) 0%, rgba(247,245,239,.55) 55%, rgba(247,245,239,0) 100%);
+  background: radial-gradient(ellipse 60% 55% at 50% 50%, color-mix(in srgb, var(--c-accent-5) 92%, transparent) 0%, color-mix(in srgb, var(--c-accent-5) 55%, transparent) 55%, transparent 100%);
   opacity: 0; transition: opacity 1.2s ease;
 }
 .qtop.is-settled::after { opacity: 1; }
@@ -223,7 +226,7 @@ strong, b { font-weight: 700; }
   font-size: 0.8125rem; font-weight: 700; letter-spacing: .12em; color: var(--c-accent-1);
 }
 .qtype__label::before {
-  content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c-accent-2);
+  content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c-gold);
   animation: qpulse 1.6s ease-in-out infinite;
 }
 @keyframes qpulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
@@ -367,7 +370,7 @@ html.is-intro body { overflow: hidden; }
 .faq details p { margin-top: var(--gap); }
 
 /* ---------- お問い合わせ ---------- */
-.contact-card { background: var(--c-contrast); color: #fff; border-radius: 32px; padding: 72px 48px; }
+.contact-card { background: var(--c-deep); color: #fff; border-radius: 32px; padding: 72px 48px; }
 .contact-card > * { max-width: 1000px; margin-left: auto; margin-right: auto; }
 .contact-card > * + * { margin-top: 20px; }
 .contact-card > .btn { display: flex; width: max-content; margin-left: max(0px, calc((100% - 1000px) / 2)); }
