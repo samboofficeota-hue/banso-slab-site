@@ -85,7 +85,7 @@ strong, b { font-weight: 700; }
 /* ---------- ヘッダー ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 100;
-  background: var(--c-accent-5);
+  background: var(--c-base); /* 下のトップの問いの段が淡い青なので白 */
   border-bottom: 1px solid var(--c-footer-line);
   transition: transform .6s cubic-bezier(.2,.7,.2,1), opacity .6s;
 }
@@ -122,7 +122,7 @@ strong, b { font-weight: 700; }
 
 /* ---------- セクション共通 ---------- */
 .section { padding: 104px 24px; scroll-margin-top: 90px; }
-/* 段の背景は上から白と淡い青の交互（トップの問いの段は淡い青なので、ヒーローから 淡い青→白→淡い青…） */
+/* 段の背景は白と淡い青の交互。トップの問いの段が淡い青なので、その上のヘッダーと下のヒーローは白、以降 淡い青→白→… */
 .section--mist { background: var(--c-mist); }
 .wrap { max-width: var(--wide); margin: 0 auto; }
 .eyebrow {
@@ -277,7 +277,7 @@ html.is-intro body { overflow: hidden; }
 
 /* ---------- 私たちについて ---------- */
 .vmp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 48px; }
-.vmp__card { background: var(--c-accent-5); border-radius: 24px; padding: 40px 36px; }
+.vmp__card { background: #fff; border-radius: 24px; padding: 40px 36px; }
 .vmp__card h3 { font-size: var(--fs-large); margin-top: 11px; }
 .about-body h3 { font-size: var(--fs-xl); }
 .about-body img { aspect-ratio: 4/3; }
@@ -289,7 +289,7 @@ html.is-intro body { overflow: hidden; }
 .biz-row .num { font-size: clamp(1.5rem, 1.5rem + ((1vw - 0.2rem) * 1.818), 2.5rem); }
 .biz-row h3 { font-size: var(--fs-xl); }
 .biz-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.biz-card { background: #fff; border-radius: 24px; padding: 40px 36px; display: flex; flex-direction: column; gap: 12px; }
+.biz-card { background: var(--c-accent-5); border-radius: 24px; padding: 40px 36px; display: flex; flex-direction: column; gap: 12px; }
 .biz-card h3 { font-size: var(--fs-large); }
 .icon {
   width: 64px; height: 64px; border-radius: 50%; background: var(--c-accent-2-tint); color: var(--c-num);
@@ -342,8 +342,7 @@ html.is-intro body { overflow: hidden; }
 .news-head .section-head { margin-bottom: 0; }
 .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .news-card {
-  /* お知らせの段は白地なので、カードは罫線で区切る */
-  background: #fff; border: 1px solid var(--c-line); border-radius: 20px; overflow: hidden; text-decoration: none; color: inherit;
+  background: #fff; border-radius: 20px; overflow: hidden; text-decoration: none; color: inherit;
   display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s;
 }
 .news-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px var(--shadow-1); }
@@ -366,7 +365,7 @@ html.is-intro body { overflow: hidden; }
 /* ---------- FAQ ---------- */
 #faq .section-head { gap: 16px; margin-bottom: 16px; }
 .faq { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
-.faq details { background: var(--c-accent-5); border-radius: 20px; padding: 4px 28px; }
+.faq details { background: #fff; border-radius: 20px; padding: 4px 28px; }
 .faq summary { cursor: pointer; font-weight: 700; padding: 18px 0; }
 .faq details p { margin-top: var(--gap); }
 
@@ -379,7 +378,7 @@ html.is-intro body { overflow: hidden; }
 .contact-card h2 { font-size: var(--fs-xxl); }
 
 /* ---------- フッター ---------- */
-.site-footer { padding: 40px 24px; background: var(--c-base); /* 直前のお問い合わせの段が淡い青なので白 */ border-top: 1px solid var(--c-footer-line); }
+.site-footer { padding: 40px 24px; background: var(--c-accent-5); /* 直前のお問い合わせの段が白なので淡い青 */ border-top: 1px solid var(--c-footer-line); }
 .site-footer__inner { max-width: var(--wide); margin: 0 auto; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: var(--fs-small); color: var(--c-accent-4); }
 
 /* ---------- 記事ページ ---------- */
@@ -401,7 +400,7 @@ html.is-intro body { overflow: hidden; }
   .nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
   .nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
   .site-nav {
-    position: fixed; inset: var(--header-h) 0 0 0; background: var(--c-accent-5);
+    position: fixed; inset: var(--header-h) 0 0 0; background: var(--c-base);
     flex-direction: column; align-items: flex-start; padding: 32px 28px; gap: 20px;
     transform: translateX(100%); transition: transform .3s ease; overflow-y: auto;
   }
