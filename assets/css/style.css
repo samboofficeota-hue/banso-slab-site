@@ -24,14 +24,16 @@
   --c-mist: var(--c-accent-5);
   --c-line: #d6e4f2;       /* 罫線 */
   --c-num: #006ce8;        /* アクセント青：番号・VISION ラベル */
-  --c-gold: #f0b429;       /* 金：差し色。トップの「伴走法人エスラボ」の下のライン、1か所だけ */
+  --c-gold: #f0b429;       /* 金：差し色。トップの「伴走法人エスラボ」の下のラインと、ご提供価値の循環図だけ */
 
   /* 上の色から作る派生色 */
   --c-accent-1-tint: color-mix(in srgb, var(--c-accent-1) 10%, #fff); /* カテゴリのラベル */
   --c-accent-2-tint: color-mix(in srgb, var(--c-accent-2) 22%, #fff); /* アイコンの丸 */
-  --c-accent-2-light: var(--c-accent-2);  /* 紺地の上の STEP02 */
-  --c-accent-2-dark: var(--c-accent-3);   /* 循環図の CYCLE OF INQUIRY */
-  --c-ring-sub: var(--c-accent-2);        /* 循環図の点線 */
+  --c-ring-sub: var(--c-line);            /* 循環図の点線 */
+  /* 循環図は旧サイトの配色（オレンジ・青緑）に近いテーマ色で：輪と「可視化」は金、「対話」は青緑紺 */
+  --c-cycle: var(--c-gold);
+  --c-cycle-deep: var(--c-accent-3);
+  --c-cycle-label: color-mix(in srgb, var(--c-gold) 55%, var(--c-contrast)); /* CYCLE OF INQUIRY（旧サイトの茶金） */
   --c-step-line: var(--c-line);           /* ご提供価値の区切り線 */
   --c-footer-line: var(--c-line);         /* ヘッダー下・フッター上の線 */
   --shadow-1: color-mix(in srgb, var(--c-accent-1) 12%, transparent);
@@ -312,24 +314,27 @@ html.is-intro body { overflow: hidden; }
 .cycle { position: relative; width: 100%; max-width: 520px; margin: 0 auto; aspect-ratio: 1/1; container-type: inline-size; }
 .cycle__ring { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cycle__center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; white-space: nowrap; }
-.cycle__en { font-family: var(--ff-en); font-weight: 600; letter-spacing: .2em; font-size: max(9px, 2.2cqw); color: var(--c-accent-2-dark); }
+.cycle__en { font-family: var(--ff-en); font-weight: 600; letter-spacing: .2em; font-size: max(9px, 2.2cqw); color: var(--c-cycle-label); }
 .cycle__jp { font-weight: 900; font-size: 5.4cqw; line-height: 1.3; color: var(--c-contrast); }
 .cycle__node { position: absolute; width: 26.8%; aspect-ratio: 1/1; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
-.cycle__node.is-1 { left: 36.6%; top: .9%; background: #fff; border: 1px solid var(--c-line); box-shadow: 0 14px 28px var(--shadow-1); }
-.cycle__node.is-2 { left: 67.5%; top: 54.5%; background: var(--c-accent-1); box-shadow: 0 14px 28px var(--shadow-1-strong); }
-.cycle__node.is-3 { left: 5.7%; top: 54.5%; background: var(--c-accent-2); box-shadow: 0 14px 28px var(--shadow-2); }
+.cycle__node.is-1 { left: 36.6%; top: .9%; background: #fff; border: 1px solid var(--c-line); box-shadow: 0 14px 28px color-mix(in srgb, var(--c-cycle-deep) 12%, transparent); }
+.cycle__node.is-2 { left: 67.5%; top: 54.5%; background: var(--c-cycle-deep); box-shadow: 0 14px 28px color-mix(in srgb, var(--c-cycle-deep) 28%, transparent); }
+.cycle__node.is-3 { left: 5.7%; top: 54.5%; background: var(--c-cycle); box-shadow: 0 14px 28px color-mix(in srgb, var(--c-cycle) 32%, transparent); }
 .cycle__step { font-family: var(--ff-en); font-weight: 600; letter-spacing: .16em; font-size: max(8px, 2.1cqw); }
 .cycle__word { font-weight: 900; font-size: 6.2cqw; line-height: 1.25; }
-.cycle__node.is-1 .cycle__step, .cycle__node.is-1 .cycle__word { color: var(--c-accent-1); }
-.cycle__node.is-2 .cycle__step { color: var(--c-accent-2-light); }
+.cycle__node.is-1 .cycle__step, .cycle__node.is-1 .cycle__word { color: var(--c-cycle-deep); }
+.cycle__node.is-2 .cycle__step { color: var(--c-cycle); }
 .cycle__node.is-2 .cycle__word { color: #fff; }
 .cycle__node.is-3 .cycle__step, .cycle__node.is-3 .cycle__word { color: var(--c-contrast); }
 .cycle__node.is-3 .cycle__word { font-size: 5.6cqw; }
 .steps > div { border-top: 1px solid var(--c-step-line); padding: 40px 0 39px; }
 .steps > div + div { margin-top: var(--gap); }
 .steps > div:last-child { border-bottom: 1px solid var(--c-step-line); }
-.steps h3 { font-size: var(--fs-large); margin: 4px 0 22px; }
-.steps .dot-2 { color: var(--c-accent-2); }
+/* 旧サイトは見出し large・本文 small だったが、ほかの段より小さく見えるので、事業内容と同じ xl／本文と同じ medium に上げた */
+.steps h3 { font-size: var(--fs-xl); margin: 4px 0 18px; }
+.steps p.small { font-size: var(--fs-medium); }
+.steps .dot-1 { color: var(--c-cycle-deep); }
+.steps .dot-2 { color: var(--c-cycle); }
 
 /* ---------- 代表メッセージ ---------- */
 .msg-cols { gap: 64px; align-items: flex-start; }
