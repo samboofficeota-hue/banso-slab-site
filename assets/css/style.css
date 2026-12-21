@@ -321,6 +321,9 @@ html.is-intro body { overflow: hidden; }
 .msg-cols > * > * + * { margin-top: var(--gap); }
 .msg-photo { aspect-ratio: 4/5; }
 .msg-cols p.msg-role { margin-bottom: 0; }
+.msg-link { margin-left: .5em; color: var(--c-accent-1); font-weight: 500; text-underline-offset: 3px; white-space: nowrap; }
+.msg-link::after { content: "↗"; margin-left: 2px; font-size: .9em; }
+.msg-link:hover { text-decoration: none; }
 .msg-cols p.msg-name { margin-top: 0; font-size: var(--fs-xl); letter-spacing: .08em; font-weight: 700; }
 .msg-list { padding-left: 40px; font-size: var(--fs-small); margin-bottom: 0; }
 .msg-list li { margin-top: .5rem; }
