@@ -24,7 +24,7 @@
   --c-mist: var(--c-accent-5);
   --c-line: #d6e4f2;       /* 罫線 */
   --c-num: #006ce8;        /* アクセント青：番号・VISION ラベル */
-  --c-gold: #f0b429;       /* 金：差し色。トップの「いま生まれている問い」の点、1か所だけ */
+  --c-gold: #f0b429;       /* 金：差し色。トップの「伴走法人エスラボ」の下線、1か所だけ */
 
   /* 上の色から作る派生色 */
   --c-accent-1-tint: color-mix(in srgb, var(--c-accent-1) 10%, #fff); /* カテゴリのラベル */
@@ -234,7 +234,7 @@ strong, b { font-weight: 700; }
   font-size: 1rem; font-weight: 700; letter-spacing: .12em; color: var(--c-accent-1);
 }
 .qtype__label::before {
-  content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c-gold);
+  content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c-num);
   animation: qpulse 1.6s ease-in-out infinite;
 }
 @keyframes qpulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
@@ -258,7 +258,7 @@ strong, b { font-weight: 700; }
   overflow: visible; pointer-events: none;
 }
 .qcard__scribble path {
-  fill: none; stroke: var(--c-accent-2); stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round;
+  fill: none; stroke: var(--c-gold); stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
   stroke-dasharray: 1; stroke-dashoffset: 0;
   transition: stroke-dashoffset 1.1s cubic-bezier(.6,.1,.3,1) 1s;
